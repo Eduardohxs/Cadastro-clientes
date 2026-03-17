@@ -1,26 +1,24 @@
 {
   "version": 2,
-  "env": {
-    "ENABLE_FILE_SYSTEM_API": "1"
-  },
   "builds": [
     {
       "src": "api/index.js",
       "use": "@vercel/node",
       "config": {
         "includeFiles": "dist/**",
-        "excludeFiles": "node_modules/**"
+        "excludeFiles": "node_modules/**",
+        "runtime": "nodejs20.x"
       }
     }
   ],
   "routes": [
     {
-      "src": "/api",
+      "src": "/(.*)",
       "dest": "/api/index.js",
-      "methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"]
+      "methods": ["GET", "HEAD", "OPTIONS"]
     },
     {
-      "src": "/(.*)",
+      "src": "/api/(.*)",
       "dest": "/api/index.js"
     }
   ]
