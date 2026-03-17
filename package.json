@@ -1,9 +1,10 @@
 {
-  "name": "site",
+  "name": "crm-clientes-elite",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node dist/site/server/server.mjs",
+    "dev": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -11,6 +12,7 @@
   },
   "private": true,
   "dependencies": {
+
     "@angular/common": "^19.2.0",
     "@angular/compiler": "^19.2.0",
     "@angular/core": "^19.2.0",
@@ -41,3 +43,4 @@
     "typescript": "~5.7.2"
   }
 }
+

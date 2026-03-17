@@ -1,0 +1,88 @@
+<div class="consultar-container">
+  <div class="page-header">
+    <h1>Consultar Clientes</h1>
+    <p>Busque por nome, email, CPF, telefone, cidade ou estado</p>
+  </div>
+
+  <div class="search-box">
+    <div class="search-input-wrapper">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="termoBusca" 
+        (keyup.enter)="buscar()"
+        placeholder="Digite o termo de busca..."
+        class="search-input"
+      >
+      <button *ngIf="termoBusca" (click)="limparBusca()" class="clear-btn" title="Limpar">
+        ✕
+      </button>
+    </div>
+    <button (click)="buscar()" class="btn-search">
+      Buscar
+    </button>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando...</p>
+  </div>
+
+  <div *ngIf="!carregando" class="results-info">
+    <span *ngIf="!buscaRealizada">Mostrando todos os {{ clientesFiltrados.length }} clientes</span>
+    <span *ngIf="buscaRealizada">Encontrados {{ clientesFiltrados.length }} resultado(s)</span>
+  </div>
+
+  <div *ngIf="!carregando" class="results-grid">
+    <div *ngFor="let cliente of clientesFiltrados" class="client-card">
+      <div class="card-header">
+        <div class="client-avatar">{{ cliente.nome.charAt(0) }}</div>
+        <div class="client-info">
+          <h3>{{ cliente.nome }}</h3>
+          <span class="client-id">#{{ cliente.id }}</span>
+        </div>
+        <span class="status-badge" [class.ativo]="cliente.status === 'ativo'" [class.inativo]="cliente.status === 'inativo'">
+          {{ cliente.status }}
+        </span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">📧 Email:</span>
+          <span>{{ cliente.email }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">📱 Telefone:</span>
+          <span>{{ cliente.telefone }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">📄 CPF:</span>
+          <span>{{ cliente.cpf }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">📍 Cidade:</span>
+          <span>{{ cliente.cidade }} - {{ cliente.estado }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">🏠 Endereço:</span>
+          <span>{{ cliente.endereco }}</span>
+        </div>
+        <div class="info-row" *ngIf="cliente.observacoes">
+          <span class="label">📝 Obs:</span>
+          <span>{{ cliente.observacoes }}</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a [routerLink]="['/alterar', cliente.id]" class="btn-card btn-edit">
+          ✏️ Editar
+        </a>
+      </div>
+    </div>
+
+    <div *ngIf="clientesFiltrados.length === 0" class="empty-state">
+      <span class="empty-icon">🔍</span>
+      <p>Nenhum cliente encontrado</p>
+      <p class="empty-hint">Tente buscar com outros termos</p>
+    </div>
+  </div>
+</div>
+

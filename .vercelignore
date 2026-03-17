@@ -1,0 +1,9 @@
+.angular
+.git
+.gitignore
+.vscode
+node_modules
+src
+tsconfig*.json
+angular.json
+README.md

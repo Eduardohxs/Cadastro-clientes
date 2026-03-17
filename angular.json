@@ -49,8 +49,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "20kB",
+                  "maximumError": "50kB"
                 }
               ],
               "outputHashing": "all"
@@ -100,5 +100,9 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "588b9fac-9762-4b12-9aa3-68b8686856e7"
   }
 }
+

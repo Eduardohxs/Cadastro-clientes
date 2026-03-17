@@ -1,0 +1,49 @@
+<header class="header">
+  <div class="header-accent"></div>
+  <div class="header-content">
+    <div class="logo-section">
+      <a routerLink="/dashboard" class="logo">
+        <span class="logo-icon">📋</span>
+        <span class="logo-text">
+          <span class="logo-title">Controle de Clientes</span>
+          <span class="logo-subtitle">Sistema Admin</span>
+        </span>
+      </a>
+    </div>
+    
+    <nav class="nav-menu">
+      <ul class="nav-list">
+        <li class="nav-item"><a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          📊 <span class="nav-text">Dashboard</span>
+        </a></li>
+        <li class="nav-item"><a routerLink="/listar" routerLinkActive="active" class="nav-link">
+          👥 <span class="nav-text">Clientes</span>
+        </a></li>
+        <li class="nav-item"><a routerLink="/consultar" routerLinkActive="active" class="nav-link">
+          🔍 <span class="nav-text">Consultar</span>
+        </a></li>
+        <li class="nav-item"><a routerLink="/cadastrar" routerLinkActive="active" class="nav-link">
+          ➕ <span class="nav-text">Cadastrar</span>
+        </a></li>
+      </ul>
+    </nav>
+    
+    <div class="user-section">
+      <div *ngIf="isLoggedIn" class="user-card">
+        <div class="user-avatar">{{ currentUser?.nome?.[0] || 'U' }}</div>
+        <div class="user-details">
+          <div class="user-name">{{ currentUser?.nome || 'Usuário' }}</div>
+          <div class="user-role" *ngIf="isAdmin">👑 Admin</div>
+        </div>
+        <button class="user-menu-btn" (click)="logout()">🚪</button>
+      </div>
+      <button *ngIf="!isLoggedIn" class="login-btn" (click)="login()">
+        🔐 Login
+      </button>
+      <button *ngIf="isAdmin" class="admin-btn" (click)="goToAdmin()">
+        ⚙️ Admin
+      </button>
+    </div>
+  </div>
+</header>
+

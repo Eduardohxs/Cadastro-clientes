@@ -1,0 +1,6 @@
+/* Main Content */
+.main-content {
+  min-height: calc(100vh - 160px);
+  padding-bottom: 40px;
+}
+

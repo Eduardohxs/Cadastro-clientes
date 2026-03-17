@@ -1,0 +1,159 @@
+<div class="alterar-container">
+  <div class="page-header">
+    <h1>{{ modoEdicao ? 'Editar Cliente' : 'Novo Cliente' }}</h1>
+    <p>{{ modoEdicao ? 'Atualize os dados do cliente' : 'Cadastre um novo cliente no sistema' }}</p>
+  </div>
+
+  <div *ngIf="carregando && modoEdicao" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando dados...</p>
+  </div>
+
+  <div *ngIf="salvo" class="success-message">
+    <span>✅</span>
+    <p>{{ modoEdicao ? 'Cliente atualizado com sucesso!' : 'Cliente cadastrado com sucesso!' }}</p>
+  </div>
+
+  <div *ngIf="erro" class="error-message">
+    <p>{{ erro }}</p>
+  </div>
+
+  <form *ngIf="!(carregando && modoEdicao)" (ngSubmit)="salvar()" class="form-container">
+    <div class="form-section">
+      <h3>Informações Pessoais</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="nome">Nome Completo *</label>
+          <input 
+            type="text" 
+            id="nome" 
+            [(ngModel)]="cliente.nome" 
+            name="nome"
+            placeholder="Digite o nome completo"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="cpf">CPF *</label>
+          <input 
+            type="text" 
+            id="cpf" 
+            [(ngModel)]="cliente.cpf" 
+            name="cpf"
+            placeholder="000.000.000-00"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="dataNascimento">Data de Nascimento</label>
+          <input 
+            type="date" 
+            id="dataNascimento" 
+            [(ngModel)]="cliente.dataNascimento" 
+            name="dataNascimento"
+          >
+        </div>
+        <div class="form-group">
+          <label for="telefone">Telefone</label>
+          <input 
+            type="text" 
+            id="telefone" 
+            [(ngModel)]="cliente.telefone" 
+            name="telefone"
+            placeholder="(00) 00000-0000"
+          >
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="cliente.email" 
+            name="email"
+            placeholder="email@exemplo.com"
+            required
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Endereço</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="endereco">Endereço</label>
+          <input 
+            type="text" 
+            id="endereco" 
+            [(ngModel)]="cliente.endereco" 
+            name="endereco"
+            placeholder="Rua, número, bairro"
+          >
+        </div>
+        <div class="form-group">
+          <label for="cidade">Cidade</label>
+          <input 
+            type="text" 
+            id="cidade" 
+            [(ngModel)]="cliente.cidade" 
+            name="cidade"
+            placeholder="Cidade"
+          >
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <input 
+            type="text" 
+            id="estado" 
+            [(ngModel)]="cliente.estado" 
+            name="estado"
+            placeholder="SP"
+          >
+        </div>
+        <div class="form-group">
+          <label for="cep">CEP</label>
+          <input 
+            type="text" 
+            id="cep" 
+            [(ngModel)]="cliente.cep" 
+            name="cep"
+            placeholder="00000-000"
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Informações Adicionais</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" [(ngModel)]="cliente.status" name="status">
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="observacoes">Observações</label>
+          <textarea 
+            id="observacoes" 
+            [(ngModel)]="cliente.observacoes" 
+            name="observacoes"
+            placeholder="Observações sobre o cliente..."
+            rows="3"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="cancelar()" class="btn-cancel">
+        Cancelar
+      </button>
+      <button type="submit" class="btn-save" [disabled]="carregando">
+        {{ carregando ? 'Salvando...' : (modoEdicao ? 'Atualizar' : 'Cadastrar') }}
+      </button>
+    </div>
+  </form>
+</div>
+

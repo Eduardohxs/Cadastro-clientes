@@ -1,0 +1,74 @@
+<div class="listar-container">
+  <div class="page-header">
+    <h1>Lista de Clientes</h1>
+    <p>Gerencie todos os clientes cadastrados no sistema</p>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando clientes...</p>
+  </div>
+
+  <div *ngIf="erro" class="error-message">
+    <p>{{ erro }}</p>
+    <button (click)="carregarClientes()">Tentar novamente</button>
+  </div>
+
+  <div *ngIf="!carregando && !erro" class="table-container">
+    <!-- Pagination -->
+    <div class="pagination-info" *ngIf="totalPaginas > 1">
+      <p>Página {{ paginaAtual }} de {{ totalPaginas }} ({{ clientesFiltrados.length }} clientes)</p>
+    </div>
+    
+    <div class="pagination-controls" *ngIf="totalPaginas > 1">
+      <button (click)="paginaAnterior()" [disabled]="paginaAtual === 1">Anterior</button>
+      <button *ngFor="let p of [].constructor(totalPaginas); let i = index"
+              (click)="irParaPagina(i + 1)"
+              [class.active]="p + 1 === paginaAtual">
+        {{ i + 1 }}
+      </button>
+      <button (click)="proximaPagina()" [disabled]="paginaAtual === totalPaginas">Próxima</button>
+    </div>
+
+    <table class="clients-table">
+      <thead>
+        <tr>
+          <th (click)="ordenar('id')" style="cursor:pointer">ID ↑↓</th>
+          <th (click)="ordenar('nome')" style="cursor:pointer">Nome ↑↓</th>
+          <th (click)="ordenar('email')" style="cursor:pointer">Email ↑↓</th>
+          <th (click)="ordenar('telefone')" style="cursor:pointer">Telefone ↑↓</th>
+          <th (click)="ordenar('cidade')" style="cursor:pointer">Cidade ↑↓</th>
+          <th (click)="ordenar('status')" style="cursor:pointer">Status ↑↓</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cliente of clientesPaginados" class="client-row">
+          <td class="id-cell">#{{ cliente.id }}</td>
+          <td class="name-cell">
+            <div class="client-avatar">{{ cliente.nome.charAt(0) }}</div>
+            <span>{{ cliente.nome }}</span>
+          </td>
+          <td>{{ cliente.email }}</td>
+          <td>{{ cliente.telefone }}</td>
+          <td>{{ cliente.cidade }} - {{ cliente.estado }}</td>
+          <td>
+            <span class="status-badge" [class.ativo]="cliente.status === 'ativo'" [class.inativo]="cliente.status === 'inativo'">
+              {{ cliente.status }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button class="btn-action btn-consultar" title="Consultar" (click)="consultarCliente(cliente.id!)">👁️</button>
+            <a [routerLink]="['/alterar', cliente.id]" class="btn-action btn-edit" title="Editar">✏️</a>
+            <button class="btn-action btn-delete" title="Excluir" (click)="excluirCliente(cliente.id!)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="clientesPaginados.length === 0" class="empty-state">
+      <p>Nenhum cliente cadastrado ainda.</p>
+    </div>
+  </div>
+</div>
+
