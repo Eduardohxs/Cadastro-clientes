@@ -13,17 +13,17 @@ console.log('Folder exists:', fs.existsSync(browserDistFolder));
 // Serve static files from the browser folder
 app.use(express.static(browserDistFolder, {
   maxAge: '1y',
-  index: 'index.html',
-  redirect: true,
+  index: false,
+  redirect: false,
 }));
 
-// SPA fallback - serve index.html para todas as rotas não encontradas
+// SPA fallback - serve index.csr.html para todas as rotas não encontradas
 app.use('*', (req, res) => {
-  const indexPath = path.join(browserDistFolder, 'index.html');
+  const indexPath = path.join(browserDistFolder, 'index.csr.html');
   if (fs.existsSync(indexPath)) {
     res.sendFile(indexPath);
   } else {
-    res.status(404).json({ error: 'Not found' });
+    res.status(404).json({ error: 'Index file not found', path: indexPath });
   }
 });
 
