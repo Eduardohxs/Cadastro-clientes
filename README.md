@@ -25,21 +25,9 @@ npm run build
 npx vercel --prod
 ```
 
-## 💰 Preço de Venda Sugerido
-- **R$497** - Básico
-- **R$997** - Premium (customizações)
-
-## 🛒 Onde Vender
-1. **Workana** (projetos BR)
-2. **99Freelas** 
-3. **Mercado Livre Digital**
-4. **GetNinjas**
-5. **WhatsApp grupos devs**
-6. **LinkedIn** ("Sistema ADM pronto R$497")
-
 ## 📈 Script de Venda
 "Site completo controle clientes + ADM users. 
 Login protegido, CRUD, dashboard. 
 Vercel deploy 5min. R$497 entregue!"
 
-**VENDAS PRONTAS!** 🎉
+
